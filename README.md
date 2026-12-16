@@ -10,7 +10,7 @@ Explorar de forma reproducible una señal de presión atmosférica y una foto de
 |---|---|
 | `notebooks/exploracion_inicial.ipynb` | Notebook ejecutado de principio a fin |
 | `informe/Informe_Guia1.pdf` | Informe técnico (fuente en `.tex`) |
-| `presentacion/Presentacion_Guia1.html` | Presentación interactiva: descargar y abrir en el navegador (← → avanza, F pantalla completa, N guion) |
+| `presentacion/Presentacion_Guia1.html` | Presentación interactiva: descargar y abrir en el navegador (← → avanza, F pantalla completa) |
 | `figuras/` | Figuras que genera el notebook |
 | `evidencias/` | Capturas, registro del entorno, huellas SHA-256 y registro de calidad |
 | `datos/*/original/` | Archivos originales, sin modificar |
