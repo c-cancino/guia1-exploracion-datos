@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec,graphicx,booktabs,tabularx,float,enumitem,caption}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\emergencystretch=2em
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{../figuras/}{../evidencias/}}
+\title{\textbf{Guía 1: exploración inicial de una señal 1D\\ y una imagen 2D}}
+\author{Claudia Catalina Cancino Quiroz\\ \small INFB6052 Herramientas para Ciencia de Datos, UTEM\\ \small Profesor: Dr. Ing. Michael Miranda Sandoval}
+\date{16 de diciembre de 2026}
+\begin{document}\maketitle
+\section{Problema de ingeniería}
+Antes de usar datos en una aplicación de IA hay que saber qué representan, de dónde vienen y si son confiables. Aquí se exploran dos casos reales: la presión atmosférica de una estación costera, útil para operaciones portuarias, y la foto de una placa de circuito recién grabada, útil para control de calidad. No se entrenó ningún modelo.
+
+\section{Entorno de trabajo}
+Se trabajó en macOS con Python 3.12.10, un entorno virtual \texttt{.venv}, VS Code con las extensiones Python y Jupyter, y Git. \texttt{pip check} no informó conflictos y las versiones están en \texttt{requirements.txt}. El notebook se ejecuta completo, en orden y sin errores.
+\begin{figure}[H]\centering
+\includegraphics[width=.49\linewidth]{E03_vscode_proyecto.png}\hfill\includegraphics[width=.49\linewidth]{E04_vscode_notebook.png}
+\caption{Proyecto en VS Code con el intérprete \texttt{.venv (3.12.10)} y notebook abierto.}\end{figure}
+
+\section{Procedencia de los datos}
+\begin{table}[H]\small\caption{Fuentes y condiciones de uso}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Campo & Señal 1D & Imagen 2D\\\midrule
+Autor & NOAA, CO-OPS (EE. UU.) & Usuario Tinux, Wikimedia Commons\\
+Recurso & Estación 9414290 San Francisco, \texttt{air\_pressure}, octubre de 2026 & \emph{Circuit board after manual etching.jpg}, subida el 27-12-2021\\
+Condición de uso & Datos del gobierno de EE. UU.; se cita la fuente & CC0 1.0 (dominio público)\\
+Unidades y ejes & hPa; tiempo GMT; una muestra cada 6 min & Intensidad 0 a 255 en 3 canales\\
+No informado & Calibración e incertidumbre del sensor & Iluminación, distancia y escala\\
+Consulta & 16-12-2026 & 16-12-2026\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Procedimiento}
+\begin{enumerate}[nosep]
+\item Se guardaron los originales como solo lectura y se registró su huella SHA-256.
+\item Se trabajó sobre copias y se probaron las bibliotecas con datos sintéticos, identificados como tales.
+\item En la señal se revisaron columnas, faltantes, rango, paso de tiempo, extremos y saltos.
+\item En la imagen se revisaron formato, modo, forma, tipo, histograma, saturación y metadatos EXIF.
+\item Se llenó un registro de calidad y se comprobó que los originales no cambiaron.
+\end{enumerate}
+
+\section{Resultados}
+\subsection{Señal 1D}
+La señal tiene 7440 muestras \texttt{float64}, sin faltantes. Va de 998,8 a 1022,0 hPa, con media 1013,6 y desviación estándar 4,3 hPa. Los 7439 pasos miden 6 minutos: el muestreo es uniforme, $f_s = 1/360$ Hz y se puede usar $t[n]=n/f_s$.
+\begin{figure}[H]\centering\includegraphics[width=.88\linewidth]{fig1_senal_completa.png}
+\caption{Presión durante octubre de 2026. El mínimo ocurre el 11 de octubre.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.88\linewidth]{fig2_senal_ampliada.png}
+\caption{Cuatro días alrededor del mínimo: la bajada y la subida son graduales.}\end{figure}
+El mayor cambio en 6 minutos es de 0,7 hPa, así que no hay saltos bruscos. El 56\,\% de los pares seguidos repite el valor; esto es razonable porque la resolución es de 0,1 hPa y la presión cambia lento. Las banderas de control de NOAA están todas en 0.
+
+\subsection{Imagen 2D}
+Es un JPEG en modo RGB, de forma $(2448, 3264, 3)$ y tipo \texttt{uint8}. El arreglo ocupa 23,97 MB y el archivo 0,37 MB, unas 65 veces menos por la compresión.
+\begin{figure}[H]\centering\includegraphics[width=.92\linewidth]{fig5_rgb_vs_gris.png}
+\caption{Imagen original y copia en gris. Foto: Tinux, Wikimedia Commons, CC0.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=.88\linewidth]{fig4_histograma.png}
+\caption{Histograma por canal. Medias: R 157,0; G 164,5; B 163,3.}\end{figure}
+La saturación es menor a 0,1\,\% en cada canal. Al pasar a gris se pierde el color: un rojo y un verde distintos pueden quedar con el mismo valor (76 en la prueba hecha).
+
+\section{Comparación de modalidades}
+\begin{table}[H]\small\caption{Síntesis}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+Campo & Señal 1D & Imagen 2D\\\midrule
+Fenómeno & Presión atmosférica costera & Grabado químico de una placa\\
+Representación & Vector de 7440 valores; eje: tiempo & Arreglo alto × ancho × 3 canales\\
+Calidad observada & Completa y uniforme & Poca saturación; compresión con pérdida\\
+Metadatos que faltan & Calibración e incertidumbre & Iluminación, distancia y escala\\
+Decisión posible & Avisar si la presión cae rápido & Decidir si la placa se revisa antes de soldar\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Límites de interpretación}
+\begin{itemize}[nosep]
+\item Que la señal no tenga errores visibles no prueba que el sensor esté calibrado, y los datos no dicen qué causó el mínimo.
+\item Borrar muestras rompería el muestreo uniforme y podría eliminar el evento más interesante.
+\item El histograma no indica dónde están los píxeles, qué material son ni si hay defectos. Además, incluye el fondo de la foto.
+\item Sin una escala no se pueden medir los anchos de pista en milímetros.
+\end{itemize}
+
+\section{Decisiones}
+No se eliminó ni rellenó ningún dato. Los valores repetidos y el mínimo se conservaron porque tienen una explicación razonable. La imagen no se recortó ni corrigió, y la conversión a gris se hizo solo en memoria. El detalle está en \texttt{evidencias/registro\_calidad.csv}.
+
+\section{Reflexión sobre una aplicación de IA}
+\textbf{Pregunta:} ¿puede un modelo detectar, en fotos de placas recién grabadas, restos de cobre o pistas cortadas antes de soldar?
+
+Para responderla faltarían muchas fotos con los defectos marcados por un técnico, pruebas eléctricas de continuidad y cortocircuito como referencia, condiciones fijas de cámara, luz y distancia con una escala visible, y una validación con placas que el modelo no haya visto. Con una sola foto no se puede entrenar ni evaluar nada.
+
+\section{Declaración de asistencia computacional}
+Usé CLaude para generar la plantilla de LaTeX y para revisar la redacción. El texto final es mío, y el código Python y los resultados son míos.
+\section*{Referencias}
+\begin{enumerate}[nosep,label={[\arabic*]}]
+\item NOAA CO-OPS. Estación 9414290. \url{https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290}. Consultado el 16-12-2026.
+\item NOAA CO-OPS. Data API, Response Help. \url{https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html}. Consultado el 16-12-2026.
+\item Tinux. \emph{Circuit board after manual etching.jpg}. \url{https://commons.wikimedia.org/wiki/File:Circuit_board_after_manual_etching.jpg}. Consultado el 16-12-2026.
+\item Miranda, M. \emph{Guía N.° 1: Preparación y exploración de datos}. UTEM, octubre de 2026.
+\item Documentación de NumPy (\url{https://numpy.org/doc/}), pandas (\url{https://pandas.pydata.org/docs/}), Matplotlib (\url{https://matplotlib.org/stable/}) y Pillow (\url{https://pillow.readthedocs.io/}).
+\end{enumerate}
+\end{document}

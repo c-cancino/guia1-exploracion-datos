@@ -1,0 +1,2 @@
+6a678b51eb6e7b433d6263fad73f70d3da314fc48462aeff782b23cc156b551e  datos/imagen_2d/original/placa_circuito_grabado.jpg
+72c8a499db28d9cf6d154064f47479c52d3020e560cee62652791aeb2db2830b  datos/senal_1d/original/noaa_9414290_presion_2026-10.csv

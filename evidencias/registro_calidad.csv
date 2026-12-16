@@ -1,0 +1,10 @@
+archivo,observacion,evidencia,posible_impacto,accion_o_motivo,referencia_original
+Señal,Nombres de columna con espacios,Celda 5,Error al pedir una columna por su nombre,Se quitaron los espacios solo en memoria,"CSV original, encabezado"
+Señal,0 faltantes y 0 valores no finitos en 7440 filas,Celda 6,Ninguno: la serie está completa,No se borró ni se rellenó nada,Columna Pressure
+Señal,Paso uniforme de 6 min en los 7439 intervalos,Celda 6,Permite usar t[n] = n/fs,Sin transformar,Columna Date Time
+Señal,4158 de 7439 pares seguidos repiten el valor,Celda 8,Podría confundirse con un sensor pegado,"Se conservan: la resolución es de 0,1 hPa y la presión cambia lento",Columna Pressure
+Señal,"Mínimo de 998,8 hPa el 11 de octubre",Celdas 7 y 8,Podría descartarse como valor atípico,Se conserva: la bajada es gradual y las banderas están en 0,Columna Pressure
+Imagen,Compresión JPEG (unas 65 veces),Celdas 9 y 11,Posibles halos en los bordes de las pistas,No se volvió a comprimir el original,placa_circuito_grabado.jpg
+Imagen,"Menos de 0,1 % de píxeles en 255 por canal",Celda 11,Pérdida de detalle solo en reflejos pequeños,Sin corrección: es muy poco,placa_circuito_grabado.jpg
+Imagen,"Placa inclinada y con fondo, sin regla de referencia",Celda 9,No se puede medir en milímetros; el fondo influye en el histograma,Sin recorte ni corrección; se declara como límite,placa_circuito_grabado.jpg
+Imagen,Conversión a gris,Celda 12,Se pierde la información de color,Solo en una copia en memoria,placa_circuito_grabado.jpg
